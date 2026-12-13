@@ -1,0 +1,20 @@
+# 内部工作笔记，不入库
+.work/
+
+# 数据与产物一律落仓库外的数据目录，仓库内只存脚本与文档
+data/
+runs/
+results/raw/
+
+# 轨迹与大文件不入库
+*.jsonl
+*.csv
+*.parquet
+!results/**/*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
