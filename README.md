@@ -1,5 +1,7 @@
 # prefix-gap-probe
 
+[中文](README.zh-CN.md) | English
+
 Measure how much of a cached prefix a serving stack leaves unused when the cache is missing a block in the middle.
 
 A request walks the cache from block 0 and stops at the first missing block. Blocks behind that hole stay resident and stay unreachable.
@@ -127,7 +129,7 @@ docs/lookup.svg            the figure above
 tests/                     tests
 ```
 
-Code, comments, tests, and result documents are English.
+The README ships in English and Chinese; code, comments, tests, and result documents are English.
 
 ## Tests
 
