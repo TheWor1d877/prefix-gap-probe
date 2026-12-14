@@ -29,8 +29,8 @@
 <text x="703.3" y="332" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#3d444d">0.9×</text>
 <text x="450.0" y="362" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">capacity / working set</text>
 <text x="18" y="185.0" transform="rotate(-90 18 185.0)" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">share of prompt tokens</text>
-<rect x="620" y="14" width="12" height="12" fill="#8b949e"/>
-<text x="638" y="25" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">original lookup</text>
-<rect x="730" y="14" width="12" height="12" fill="#2ea043"/>
-<text x="748" y="25" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">skip missing</text>
+<rect x="560" y="14" width="12" height="12" fill="#8b949e"/>
+<text x="578" y="25" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">original lookup</text>
+<rect x="704" y="14" width="12" height="12" fill="#2ea043"/>
+<text x="722" y="25" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#3d444d">skip missing</text>
 </svg>
