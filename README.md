@@ -2,9 +2,15 @@
 
 Measure how much of a cached prefix a serving stack leaves unused when the cache is missing a block in the middle.
 
+A request walks the cache from block 0 and stops at the first missing block. Blocks behind that hole stay resident and stay unreachable.
+
+![Two lookups over the same cache: one stops at the missing block, one skips it](docs/lookup.svg)
+
+At 0.9 of the working set, 15.08% of prompt tokens are recomputed although their blocks are resident. At 0.5, the share is 62.85%.
+
 ## What this measures
 
-Prefix caches store KV in blocks. A request walks the contiguous prefix from block 0 and stops at the first missing block. If the cache holds blocks behind that hole, the walk cannot reach them and the server recomputes them. A constructed scenario places the cache in exactly that state. Whether a real workload produces it depends on how the cache evicts.
+Prefix caches store KV in blocks, so a hole is a block the cache does not hold while later blocks are still there. A constructed scenario places the cache in exactly that state. Whether a real workload produces it depends on how the cache evicts.
 
 The repository holds two measurements:
 
@@ -117,6 +123,7 @@ prefix_gap/trace.py        conversations to trace
 prefix_gap/replay.py       capacity-limited replay
 tools/fetch_lmsys.py       dataset download
 results/                   aggregate results
+docs/lookup.svg            the figure above
 tests/                     tests
 ```
 
