@@ -21,9 +21,9 @@ flowchart LR
 
 Block 2 keeps a valid hash while block 1 is missing, and it can still be registered in the index, but the lookup stops at the first miss. The original lookup recomputes 1584 tokens; a lookup that skips the hole computes block 1 and then reads blocks 2 to 99, leaving 16 tokens recomputed.
 
-External caches, tiered caches, and CPU offload evict blocks as independent objects, eviction order has nothing to do with request order, and holes stay behind. Multi-turn conversations take this shape: the head is reused every turn and stays hot, the middle turns are left alone and evicted first, the tail was just written and is still hot, so the next turn finds head and tail with nothing in between. Requests arrive in order in a pure HBM deployment and LRU can only shorten the prefix, so the HBM block pool never produces such a hole and the problem never showed up there.
+External caches, tiered caches, and CPU offload evict blocks as independent objects, eviction order has nothing to do with request order, and holes stay behind. Multi-turn conversations take this shape: the head is reused every turn and stays hot, the middle turns are left alone and evicted first, the tail was just written and is still hot, so the next turn finds head and tail with nothing in between. Requests arrive in order in a pure HBM deployment and LRU can only shorten the prefix, so the HBM block pool produces no such hole on this trace and the problem never showed up there.
 
-Two upstream threads are related. [#69082](https://github.com/vllm-project/vllm/issues/69082) covers partial blocks at the tail and keeps the stop at the first miss, and [#64401](https://github.com/vllm-project/vllm/issues/64401) changes reuse granularity in the allocator. Neither changes the lookup contract.
+Three upstream threads are related. [#69082](https://github.com/vllm-project/vllm/issues/69082) covers partial blocks at the tail and keeps the stop at the first miss, [#64401](https://github.com/vllm-project/vllm/issues/64401) changes reuse granularity in the allocator, and [#60814](https://github.com/vllm-project/vllm/pull/60814) reuses hits behind a gap inside the local block pool by pinning the later blocks and grafting them, in the core lookup and scheduler. None of them touches the connector's contiguous-prefix contract, and blocks held in an external tier are not in the block pool, so the `#60814` lookup never sees them. This proposal covers that layer.
 
 ### Numbers
 
@@ -43,7 +43,7 @@ The real workload is 200 sessions and 950 requests from LMSYS-Chat-1M, 587924 pr
 
 Grey is the original lookup and green skips missing blocks; as capacity drops from 0.9 to 0.5 of the working set, the original hit share falls from 68.5% to 28.1% and the skipping lookup stays between 75.8% and 80.6%. At 0.9 of the working set, 15.08% of prompt tokens are recomputed while their blocks remain in the cache; at 0.5 the share is 62.85%.
 
-Waste is classified by whether resident blocks remain behind the first missing block. All of it falls on holes in the middle, and requests truncated only at the tail have nothing to lose and contribute zero. For the native vLLM block pool, waste is zero at all three capacities. Chained hashing requires every preceding block to be registered and LRU only shortens the prefix, so holes do not form.
+Waste is classified by whether resident blocks remain behind the first missing block. All of it falls on holes in the middle, and requests truncated only at the tail have nothing to lose and contribute zero. On this trace at all three capacities, waste is zero for the native vLLM block pool. Chained hashing requires every preceding block to be registered and LRU only shortens the prefix, so no hole formed.
 
 ## Proposed Change
 
