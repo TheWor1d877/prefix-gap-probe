@@ -53,7 +53,7 @@ Interface: the return value of `get_num_new_matched_tokens` changes from "the lo
 
 Scheduler: `num_computed_tokens` advances by segment, a hit segment jumps to its end, a missing segment is computed locally, and scheduling continues with the next segment on the path in `vllm/v1/core/sched/scheduler.py`. With the interface change alone the engine counts missing segments as computed, their KV is empty, and the result is wrong. When the connector supplies no segments, the version check fails, or a query fails, the engine falls back to contiguous-prefix semantics, which is what it does today.
 
-Resident segments are fetched one by one, each fetch pays transfer and index overhead, and the gain is counted in tokens.
+Resident segments are fetched one by one, each fetch pays transfer and index overhead, and the gain is counted in tokens. Existing connectors stay valid: one contiguous run is the degenerate case of a segment list, so returning the current prefix count keeps working unchanged.
 
 ### Measurement
 
