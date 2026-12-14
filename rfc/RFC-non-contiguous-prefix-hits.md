@@ -1,6 +1,8 @@
 # Cache lookup stops at the first missing block
 
-## Problem
+## Motivation
+
+### Problem
 
 A prefix cache stores KV per block. A block hash is computed from the parent hash and the tokens inside the block, and the lookup walks from block 0 until it meets a missing block. The comment on `find_longest_cache_hit` (`vllm/v1/core/kv_cache_utils.py`) states the rule: `longest run of cached full blocks from the start. A missing block implies every later block misses too (chained hashes).`
 
@@ -21,19 +23,9 @@ Block 2 keeps a valid hash while block 1 is missing, and it can still be registe
 
 External caches, tiered caches, and CPU offload evict blocks as independent objects, eviction order has nothing to do with request order, and holes stay behind. Multi-turn conversations take this shape: the head is reused every turn and stays hot, the middle turns are left alone and evicted first, the tail was just written and is still hot, so the next turn finds head and tail with nothing in between. Requests arrive in order in a pure HBM deployment and LRU can only shorten the prefix, so the HBM block pool never produces such a hole and the problem never showed up there.
 
-At 0.9 of the working set, 15.08% of prompt tokens are recomputed while their blocks remain in the cache; at 0.5 the share is 62.85%.
-
 Two upstream threads are related. [#69082](https://github.com/vllm-project/vllm/issues/69082) covers partial blocks at the tail and keeps the stop at the first miss, and [#64401](https://github.com/vllm-project/vllm/issues/64401) changes reuse granularity in the allocator. Neither changes the lookup contract.
 
-## Change
-
-Interface: the return value of `get_num_new_matched_tokens` changes from "the longest contiguous prefix from position 0" to "the token count of all reachable blocks", and the documentation drops the contiguous-prefix requirement. It is defined in `vllm/distributed/kv_transfer/kv_connector/v1/base.py`; the value stays an integer, and the connector supplies segment boundaries.
-
-Scheduler: `num_computed_tokens` advances by segment, a hit segment jumps to its end, a missing segment is computed locally, and scheduling continues with the next segment on the path in `vllm/v1/core/sched/scheduler.py`. With the interface change alone the engine counts missing segments as computed, their KV is empty, and the result is wrong. When the connector supplies no segments, the version check fails, or a query fails, the engine falls back to contiguous-prefix semantics, which is what it does today.
-
-Resident segments are fetched one by one, each fetch pays transfer and index overhead, and the gain is counted in tokens.
-
-## Numbers
+### Numbers
 
 Constructed scenario, block size 16, a prefix of 100 blocks with block 1 missing and the other 99 resident:
 
@@ -49,13 +41,21 @@ The real workload is 200 sessions and 950 requests from LMSYS-Chat-1M, 587924 pr
 
 ![](prefix-gap-replay-en.svg)
 
-Grey is the original lookup and green skips missing blocks; as capacity drops from 0.9 to 0.5 of the working set, the original hit share falls from 68.5% to 28.1% and the skipping lookup stays between 75.8% and 80.6%.
+Grey is the original lookup and green skips missing blocks; as capacity drops from 0.9 to 0.5 of the working set, the original hit share falls from 68.5% to 28.1% and the skipping lookup stays between 75.8% and 80.6%. At 0.9 of the working set, 15.08% of prompt tokens are recomputed while their blocks remain in the cache; at 0.5 the share is 62.85%.
 
-Waste is classified by whether resident blocks remain behind the first missing block. All of it falls on holes in the middle, and requests truncated only at the tail have nothing to lose and contribute zero.
+Waste is classified by whether resident blocks remain behind the first missing block. All of it falls on holes in the middle, and requests truncated only at the tail have nothing to lose and contribute zero. For the native vLLM block pool, waste is zero at all three capacities. Chained hashing requires every preceding block to be registered and LRU only shortens the prefix, so holes do not form.
 
-For the native vLLM block pool, waste is zero at all three capacities. Chained hashing requires every preceding block to be registered and LRU only shortens the prefix, so holes do not form.
+## Proposed Change
 
-## Measurement
+### Change
+
+Interface: the return value of `get_num_new_matched_tokens` changes from "the longest contiguous prefix from position 0" to "the token count of all reachable blocks", and the documentation drops the contiguous-prefix requirement. It is defined in `vllm/distributed/kv_transfer/kv_connector/v1/base.py`; the value stays an integer, and the connector supplies segment boundaries.
+
+Scheduler: `num_computed_tokens` advances by segment, a hit segment jumps to its end, a missing segment is computed locally, and scheduling continues with the next segment on the path in `vllm/v1/core/sched/scheduler.py`. With the interface change alone the engine counts missing segments as computed, their KV is empty, and the result is wrong. When the connector supplies no segments, the version check fails, or a query fails, the engine falls back to contiguous-prefix semantics, which is what it does today.
+
+Resident segments are fetched one by one, each fetch pays transfer and index overhead, and the gain is counted in tokens.
+
+### Measurement
 
 The numbers below come from scripts I wrote. The repository is [prefix-gap-probe](https://github.com/TheWor1d877/prefix-gap-probe), with the parameters, raw readings, and full tables. vLLM 0.34.0 on CPU; the constructed scenario places the block pool in the state where block 1 is missing, and the replay uses two cache models, the real block pool and a fixed-capacity block set that evicts a uniformly random block when full.
 
