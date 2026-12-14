@@ -162,6 +162,8 @@ Aggregates land in `<out>/e2e.md` and `<out>/e2e.json`, and per-request lines in
 
 Middle holes are measured offline. The native vLLM block pool evicts by truncating the prefix, so a request stream cannot hold a stable middle hole; the end-to-end layer measures the holes an external layer actually produces. Keep the two out of one table.
 
+Current status: the native arm has run over the full trace on A100 40G (950 requests, 587924 prompt tokens) and reported 98.6% cached tokens, 7988 prefill tokens, and TTFT p50/p90 of 15.2 and 19.1 ms. The whole working set fits in 40G, so that server leaves no middle holes, and a patched arm on the same server would report the same numbers. The patched arm needs an external tier capped below the working set; that tier is not part of this repository, and no patched end-to-end numbers exist yet. The hole precondition is verified on its own: at a 100-segment tier capacity, a 100-block request produced a hit bitmap of ten hits, ten misses, then eighty hits.
+
 A100 40G is enough for Qwen3-4B at 8192 context. `--max-model-len` must be at least the largest prompt in the trace plus one, so a request can emit a token; this trace's largest prompt is 5354 tokens, so 8192 fits. A larger model or a longer context requires raising `--max-model-len` while keeping the trace's largest prompt under it. The replay is serial, and TTFT includes queueing on the server; it is not a concurrency benchmark.
 
 ## Layout
