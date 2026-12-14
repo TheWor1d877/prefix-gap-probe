@@ -166,6 +166,20 @@ def _chunk_text(record: dict[str, Any]) -> str:
     return text if isinstance(text, str) else ""
 
 
+def _chunk_finished(record: dict[str, Any]) -> bool:
+    """True when a chunk reports a finish reason, even with no text.
+
+    A model that stops on its first token yields a chunk whose text is empty and
+    whose finish reason is set. That chunk still marks the end of prefill, so the
+    reading is real rather than missing.
+    """
+    choices = record.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return False
+    first = choices[0]
+    return isinstance(first, dict) and first.get("finish_reason") is not None
+
+
 def parse_sse_lines(lines: Iterable[str | bytes]) -> Iterator[SSEEvent]:
     """Decode a server-sent event stream into events, lazily.
 
@@ -228,22 +242,25 @@ def measure_ttft_and_usage(
 ) -> StreamReading:
     """Consume an SSE stream and time the first chunk that carries text.
 
+    A chunk that carries a finish reason but no text counts too, because a model
+    that stops on its first token still ends prefill at that chunk.
+
     ``sent_at`` is the moment the request was sent, so TTFT includes the wait
     for the connection and for prefill. When it is omitted the stream iterator
     is assumed to start at the send. The stream must end with a usage object:
     without it the cached share cannot be read, and a zero would be a guess.
     """
     started = clock() if sent_at is None else sent_at
-    first_text_at: float | None = None
+    first_chunk_at: float | None = None
     usage: dict[str, Any] | None = None
 
     for event in parse_sse_lines(lines):
-        if first_text_at is None and event.text:
-            first_text_at = clock()
+        if first_chunk_at is None and (event.text or _chunk_finished(event.payload)):
+            first_chunk_at = clock()
         if event.usage is not None:
             usage = event.usage
 
-    if first_text_at is None:
+    if first_chunk_at is None:
         raise ProbeError(
             "the stream ended without a chunk that carries text; check that the "
             "server returns completions and not an error object"
@@ -251,7 +268,7 @@ def measure_ttft_and_usage(
 
     prompt_tokens, cached_tokens = _usage_counts(usage)
     return StreamReading(
-        ttft_ms=max(0.0, (first_text_at - started) * 1000.0),
+        ttft_ms=max(0.0, (first_chunk_at - started) * 1000.0),
         prompt_tokens=prompt_tokens,
         cached_tokens=cached_tokens,
     )

@@ -286,6 +286,20 @@ def test_measure_reports_absent_details_as_none() -> None:
     assert reading.cached_tokens is None
 
 
+def test_measure_accepts_a_first_chunk_that_stops_without_text() -> None:
+    reading = e2e.measure_ttft_and_usage(
+        [
+            'data: {"choices":[{"index":0,"text":"","finish_reason":"stop"}],'
+            '"usage":null}',
+            'data: {"choices":[],"usage":{"prompt_tokens":8,'
+            '"prompt_tokens_details":{"cached_tokens":4}}}',
+        ]
+    )
+
+    assert reading.prompt_tokens == 8
+    assert reading.cached_tokens == 4
+
+
 def test_measure_rejects_a_stream_without_text() -> None:
     with pytest.raises(e2e.ProbeError, match="without a chunk that carries text"):
         e2e.measure_ttft_and_usage(['data: {"choices":[]}', "data: [DONE]"])
