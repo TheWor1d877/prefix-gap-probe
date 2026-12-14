@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefix-gap-probe"
+version = "0.1.0"
+description = "Measure the part of a cached KV prefix that a serving stack leaves unreachable"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+vllm = ["vllm==0.34.0"]
+transformers = ["transformers>=4.51"]
+requests = ["requests>=2.31"]
+modelscope = ["modelscope>=1.20"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["prefix_gap"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

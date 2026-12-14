@@ -1,0 +1,623 @@
+{
+  "generated_at": "2026-12-14T09:41:21+00:00",
+  "block_size": 16,
+  "hash_unit": 16,
+  "alignment_tokens": 16,
+  "seed": 0,
+  "arms": {
+    "native": {
+      "reuse": "contiguous-prefix",
+      "registration": "single-call",
+      "baseline": true
+    },
+    "skip": {
+      "reuse": "every-resident-block",
+      "registration": "per-block",
+      "baseline": false
+    }
+  },
+  "profile": {
+    "requests": 950,
+    "sessions": 200,
+    "input_tokens": 587924,
+    "working_set_blocks": 6573,
+    "max_request_blocks": 335
+  },
+  "cache_models": {
+    "prefix_pool": {
+      "parameters": {
+        "eviction": "free-queue-order",
+        "touch": true,
+        "partial_blocks": false
+      },
+      "capacities": [
+        {
+          "ratio": 0.5,
+          "capacity_blocks": 3287,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "capacity_blocks": 4930,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          }
+        },
+        {
+          "ratio": 0.9,
+          "capacity_blocks": 5916,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 475664,
+            "shadow_hit_tokens": 475664,
+            "wasted_tokens": 0,
+            "wasted_share": 0.0,
+            "native_recompute_tokens": 112260,
+            "skip_recompute_tokens": 112260,
+            "categories": {
+              "full": {
+                "requests": 78,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 0,
+                "wasted_tokens": 0
+              },
+              "tail": {
+                "requests": 626,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 239,
+                "blocks": 239
+              },
+              "2-4": {
+                "runs": 194,
+                "blocks": 508
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5826
+              }
+            }
+          }
+        }
+      ]
+    },
+    "independent": {
+      "parameters": {
+        "eviction": "uniform-random",
+        "touch": false,
+        "partial_blocks": false,
+        "seed": 0
+      },
+      "capacities": [
+        {
+          "ratio": 0.5,
+          "capacity_blocks": 3287,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 165488,
+            "shadow_hit_tokens": 445456,
+            "wasted_tokens": 279968,
+            "wasted_share": 0.6284975395998706,
+            "native_recompute_tokens": 422436,
+            "skip_recompute_tokens": 142468,
+            "categories": {
+              "full": {
+                "requests": 40,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 220,
+                "wasted_tokens": 23456
+              },
+              "middle": {
+                "requests": 324,
+                "wasted_tokens": 256512
+              },
+              "tail": {
+                "requests": 304,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 1685,
+                "blocks": 1685
+              },
+              "2-4": {
+                "runs": 378,
+                "blocks": 912
+              },
+              "5+": {
+                "runs": 380,
+                "blocks": 5864
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 165488,
+            "shadow_hit_tokens": 445456,
+            "wasted_tokens": 279968,
+            "wasted_share": 0.6284975395998706,
+            "native_recompute_tokens": 422436,
+            "skip_recompute_tokens": 142468,
+            "categories": {
+              "full": {
+                "requests": 40,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 220,
+                "wasted_tokens": 23456
+              },
+              "middle": {
+                "requests": 324,
+                "wasted_tokens": 256512
+              },
+              "tail": {
+                "requests": 304,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 1685,
+                "blocks": 1685
+              },
+              "2-4": {
+                "runs": 378,
+                "blocks": 912
+              },
+              "5+": {
+                "runs": 380,
+                "blocks": 5864
+              }
+            }
+          }
+        },
+        {
+          "ratio": 0.75,
+          "capacity_blocks": 4930,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 284064,
+            "shadow_hit_tokens": 467072,
+            "wasted_tokens": 183008,
+            "wasted_share": 0.3918196766237325,
+            "native_recompute_tokens": 303860,
+            "skip_recompute_tokens": 120852,
+            "categories": {
+              "full": {
+                "requests": 59,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 194,
+                "wasted_tokens": 8720
+              },
+              "middle": {
+                "requests": 154,
+                "wasted_tokens": 174288
+              },
+              "tail": {
+                "requests": 481,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 729,
+                "blocks": 729
+              },
+              "2-4": {
+                "runs": 213,
+                "blocks": 547
+              },
+              "5+": {
+                "runs": 378,
+                "blocks": 5834
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 284064,
+            "shadow_hit_tokens": 467072,
+            "wasted_tokens": 183008,
+            "wasted_share": 0.3918196766237325,
+            "native_recompute_tokens": 303860,
+            "skip_recompute_tokens": 120852,
+            "categories": {
+              "full": {
+                "requests": 59,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 194,
+                "wasted_tokens": 8720
+              },
+              "middle": {
+                "requests": 154,
+                "wasted_tokens": 174288
+              },
+              "tail": {
+                "requests": 481,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 729,
+                "blocks": 729
+              },
+              "2-4": {
+                "runs": 213,
+                "blocks": 547
+              },
+              "5+": {
+                "runs": 378,
+                "blocks": 5834
+              }
+            }
+          }
+        },
+        {
+          "ratio": 0.9,
+          "capacity_blocks": 5916,
+          "native": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 402592,
+            "shadow_hit_tokens": 474080,
+            "wasted_tokens": 71488,
+            "wasted_share": 0.1507931150860614,
+            "native_recompute_tokens": 185332,
+            "skip_recompute_tokens": 113844,
+            "categories": {
+              "full": {
+                "requests": 71,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 48,
+                "wasted_tokens": 71488
+              },
+              "tail": {
+                "requests": 585,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 335,
+                "blocks": 335
+              },
+              "2-4": {
+                "runs": 195,
+                "blocks": 510
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5827
+              }
+            }
+          },
+          "skip": {
+            "requests": 950,
+            "input_tokens": 587924,
+            "native_hit_tokens": 402592,
+            "shadow_hit_tokens": 474080,
+            "wasted_tokens": 71488,
+            "wasted_share": 0.1507931150860614,
+            "native_recompute_tokens": 185332,
+            "skip_recompute_tokens": 113844,
+            "categories": {
+              "full": {
+                "requests": 71,
+                "wasted_tokens": 0
+              },
+              "head": {
+                "requests": 184,
+                "wasted_tokens": 0
+              },
+              "middle": {
+                "requests": 48,
+                "wasted_tokens": 71488
+              },
+              "tail": {
+                "requests": 585,
+                "wasted_tokens": 0
+              },
+              "short": {
+                "requests": 62,
+                "wasted_tokens": 0
+              }
+            },
+            "missing_runs": {
+              "1": {
+                "runs": 335,
+                "blocks": 335
+              },
+              "2-4": {
+                "runs": 195,
+                "blocks": 510
+              },
+              "5+": {
+                "runs": 377,
+                "blocks": 5827
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

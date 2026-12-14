@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.venv/
+runs/
+data/
+traces/
+results/raw/
+*.tmp

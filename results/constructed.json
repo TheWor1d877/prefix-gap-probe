@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-14T04:41:36+00:00",
+  "block_size": 16,
+  "prefix_blocks": 100,
+  "arms": {
+    "native": {
+      "hash_unit": 16,
+      "alignment_tokens": 16
+    },
+    "fine": {
+      "hash_unit": 4,
+      "alignment_tokens": 4
+    },
+    "skip": {
+      "hash_unit": 4,
+      "stopping": "scan"
+    }
+  },
+  "fixtures": [
+    {
+      "key": "tail",
+      "warmup_tokens": 1604,
+      "replay_tokens": 1607,
+      "holes": [],
+      "cached_partial_tokens": 4,
+      "cached_partial_offset": 1600
+    },
+    {
+      "key": "gap",
+      "warmup_tokens": 1600,
+      "replay_tokens": 1600,
+      "holes": [
+        1
+      ],
+      "cached_partial_tokens": 0,
+      "cached_partial_offset": 1600
+    },
+    {
+      "key": "gap_tail",
+      "warmup_tokens": 1604,
+      "replay_tokens": 1607,
+      "holes": [
+        1
+      ],
+      "cached_partial_tokens": 4,
+      "cached_partial_offset": 1600
+    }
+  ],
+  "cases": [
+    {
+      "fixture": "tail",
+      "replay_tokens": 1607,
+      "native": {
+        "hit_tokens": 1600,
+        "recompute_tokens": 7
+      },
+      "fine": {
+        "hit_tokens": 1604,
+        "recompute_tokens": 3
+      },
+      "skip": {
+        "hit_tokens": 1604,
+        "recompute_tokens": 3
+      },
+      "shadow_tokens": 4
+    },
+    {
+      "fixture": "gap",
+      "replay_tokens": 1600,
+      "native": {
+        "hit_tokens": 16,
+        "recompute_tokens": 1584
+      },
+      "fine": {
+        "hit_tokens": 16,
+        "recompute_tokens": 1584
+      },
+      "skip": {
+        "hit_tokens": 1584,
+        "recompute_tokens": 16
+      },
+      "shadow_tokens": 1568
+    },
+    {
+      "fixture": "gap_tail",
+      "replay_tokens": 1607,
+      "native": {
+        "hit_tokens": 16,
+        "recompute_tokens": 1591
+      },
+      "fine": {
+        "hit_tokens": 16,
+        "recompute_tokens": 1591
+      },
+      "skip": {
+        "hit_tokens": 1588,
+        "recompute_tokens": 19
+      },
+      "shadow_tokens": 1572
+    }
+  ]
+}
